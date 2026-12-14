@@ -1,20 +1,20 @@
 ## @starkow/argue
 
-typed argument parser for commands people type in chats
+typed argument parser, usually for commands people type in chats (but you're not limited to it by any means)
 
 ### why?
 
 - argv parsers are made for `process.argv`. this one is made for a string someone typed with their thumbs
 - one object describes the command, the types come out of it. no more `as unknown as string[]`
 - the same field works as `--city paris` and as just `paris`
-- iphone turned your `--` into `—`? your `"` into `“`? the russian keyboard gave you `«»`? all fine
+- iphone turned your `--` into `—`? your `"` into `“`? the russian keyboard gave you `«»`? no problemo
 - typos get a `did you mean --limit?`
-- knows where every value came from in the input, so text formatting (telegram entities and friends) survives cutting flags out
+- knows where every value came from in the input, so text formatting (e.g. telegram entities and friends) survives cutting flags out
 - subcommands, `--no-x`, `-vvv`, `-abc`, `--`, all the usual stuff
 - validation through any standard schema lib (zod, valibot, arktype) or a plain function
 - help text from the same definition
 - zero dependencies, no node apis inside
-- yeah
+- cool stuff👍
 
 > [!NOTE]
 > esm-only. commonjs projects on node 22.12+ can just `require()` it
