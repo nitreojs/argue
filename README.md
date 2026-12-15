@@ -141,7 +141,7 @@ by default an unknown flag is an error. `unknown: 'text'` treats it as a normal 
 defineArgs(fields, { flags: 'edges', unknown: 'text' })
 ```
 
-and `--` ends flags everywhere: `.todo add -- --this stays text`
+and `--` ends flags: `.todo add -- --this stays text`. in `'edges'` and `'start'` it only counts where a flag could go, so a `--` in the middle of the text stays text
 
 #### what people actually type
 

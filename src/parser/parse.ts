@@ -70,7 +70,7 @@ class Run {
   }
 
   run (): Parsed<Record<string, unknown>> {
-    const end = this.entries.findIndex(entry => entry.kind === 'end')
+    const end = this.terminator()
     const limit = end === -1 ? this.tokens.length : end
     const flags = this.eligible(limit)
     const words: number[] = []
@@ -170,6 +170,22 @@ class Run {
     }
 
     return !isSwitch(entry.hits[entry.hits.length - 1].field.config)
+  }
+
+  private terminator (): number {
+    const first = this.entries.findIndex(entry => entry.kind === 'end')
+
+    if (first === -1 || this.compiled.flags === 'anywhere') {
+      return first
+    }
+
+    let i = 0
+
+    while (i < first && isFlagLike(this.entries[i])) {
+      i += this.takesValue(i) && this.entries[i + 1].kind === 'word' ? 2 : 1
+    }
+
+    return i === first ? first : -1
   }
 
   private eligible (limit: number): Set<number> {

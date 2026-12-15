@@ -44,6 +44,23 @@ test('edges: -- keeps the end as text', () => {
   assert.equal(message({ flags: 'edges' }).parse('--quiet -- what is --quiet').text, 'what is --quiet')
 })
 
+test('edges: -- in the middle is text', () => {
+  assert.deepEqual(message({ flags: 'edges' }).parse('what does -- mean --quiet'), {
+    tags: undefined,
+    quiet: true,
+    lang: undefined,
+    text: 'what does -- mean'
+  })
+})
+
+test('start: -- after the flags is code', () => {
+  const args = defineArgs({ quiet: arg.bool().alias('q'), code: arg.text() }, { flags: 'start' })
+
+  assert.equal(args.parse('-q select 1 -- note').code, 'select 1 -- note')
+  assert.equal(args.parse('-q -- -q code').code, '-q code')
+  assert.equal(args.parse('-q -- -q code').quiet, true)
+})
+
 test('start: everything after the first word is text', () => {
   const args = defineArgs({
     quiet: arg.bool().alias('q'),
