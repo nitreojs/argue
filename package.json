@@ -1,6 +1,6 @@
 {
   "name": "@starkow/argue",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "typed argument parser for commands people type in chats",
   "type": "module",
   "main": "./lib/index.js",
