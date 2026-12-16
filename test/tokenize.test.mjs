@@ -43,6 +43,15 @@ test('leaves apostrophes inside words alone', () => {
   assert.deepEqual(values("'don't stop' now"), ["don't stop", 'now'])
 })
 
+test('a backslash escapes the closing quote and itself inside quotes', () => {
+  assert.deepEqual(values('"say \\"hi\\"" x'), ['say "hi"', 'x'])
+  assert.deepEqual(values("'don\\'t' x"), ["don't", 'x'])
+  assert.deepEqual(values('"a\\\\" b'), ['a\\', 'b'])
+  assert.deepEqual(values('"C:\\temp" x'), ['C:\\temp', 'x'])
+  assert.deepEqual(values('a\\"b'), ['a\\"b'])
+  assert.equal(tokenize('"say \\"hi\\""')[0].raw, '"say \\"hi\\""')
+})
+
 test('keeps an unclosed quote as a literal character', () => {
   assert.deepEqual(values('"hello world'), ['"hello', 'world'])
 })

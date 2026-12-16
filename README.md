@@ -151,6 +151,7 @@ and `--` ends flags: `.todo add -- --this stays text`. in `'edges'` and `'start'
 | `"new york"`, `'new york'`, `“new york”`, `„new york“`, `«new york»` | one value: `new york` |
 | `--city="new york"`, `-s "a b",c` | quotes work after `=` and `,` too |
 | `don't stop` | `don't stop`. an apostrophe inside a word isn't a quote |
+| `"say \"hi\""`, `"C:\\"` | `say "hi"`, `C:\`. inside quotes a backslash escapes the closing quote and itself |
 | `-asl 3` | `-a -s -l 3` when all three letters are known |
 | `--no-safe` | `safe: false` |
 | `--limit=3`, `--yes=no` | values glued with `=`; booleans take `true/false/yes/no/on/off/1/0` |
